@@ -29,6 +29,7 @@ const (
 	ComponentRadioGroup ComponentType = iota + 4 // 21
 	ComponentCheckboxGroup
 	ComponentCheckbox
+	ComponentColorPicker ComponentType = 28
 )
 
 type Component struct {
@@ -104,6 +105,8 @@ func encode(c ComponentData) (json.RawMessage, error) {
 	case CheckboxGroup:
 		return json.Marshal(v)
 	case Checkbox:
+		return json.Marshal(v)
+	case ColorPicker:
 		return json.Marshal(v)
 	default:
 		fmt.Println(v)
@@ -204,6 +207,10 @@ func (c *Component) UnmarshalJSON(data []byte) error {
 		c.ComponentData = parsed
 	case ComponentCheckbox:
 		var parsed Checkbox
+		err = json.Unmarshal(data, &parsed)
+		c.ComponentData = parsed
+	case ComponentColorPicker:
+		var parsed ColorPicker
 		err = json.Unmarshal(data, &parsed)
 		c.ComponentData = parsed
 	default:
