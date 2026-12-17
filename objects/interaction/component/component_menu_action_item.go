@@ -12,7 +12,7 @@ type MenuActionItem struct {
 	Id          *int                `json:"id,omitempty"`
 	CustomId    string              `json:"custom_id,omitempty"`
 	Label       string              `json:"label"`
-	Style       MenuActionItemStyle `json:"style"`
+	Style       MenuActionItemStyle `json:"style,omitempty"`
 	Description *string             `json:"description,omitempty"`
 	Url         *string             `json:"url,omitempty"`
 	Emoji       *emoji.Emoji        `json:"emoji,omitempty"`

@@ -23,7 +23,7 @@ const (
 	ComponentMediaGallery
 	ComponentFile
 	ComponentSeparator
-	ComponentContainer ComponentType = iota + 3 // 14
+	ComponentContainer ComponentType = iota + 3 // 17
 	ComponentLabel
 	ComponentFileUpload
 	ComponentRadioGroup ComponentType = iota + 4 // 21
@@ -42,6 +42,20 @@ type Component struct {
 
 type ComponentData interface {
 	Type() ComponentType
+}
+
+// Unknown keeps types gdl does not model yet, so a new Discord component cannot fail a whole message.
+type Unknown struct {
+	ComponentType ComponentType
+	Raw           json.RawMessage
+}
+
+func (u Unknown) Type() ComponentType {
+	return u.ComponentType
+}
+
+func (u Unknown) MarshalJSON() ([]byte, error) {
+	return u.Raw, nil
 }
 
 var (
@@ -69,6 +83,9 @@ func encode(c ComponentData) (json.RawMessage, error) {
 		data := map[string]interface{}{
 			"type":       ComponentActionRow,
 			"components": subComponents,
+		}
+		if v.Id != nil {
+			data["id"] = *v.Id
 		}
 		return json.Marshal(data)
 	case Button:
@@ -117,9 +134,10 @@ func encode(c ComponentData) (json.RawMessage, error) {
 		return json.Marshal(v)
 	case ColorPicker:
 		return json.Marshal(v)
+	case Unknown:
+		return v.Raw, nil
 	default:
-		fmt.Println(v)
-		return nil, ErrUnknownType
+		return nil, fmt.Errorf("%w: %T", ErrUnknownType, v)
 	}
 }
 
@@ -132,6 +150,9 @@ func (c *Component) UnmarshalJSON(data []byte) error {
 	var componentType ComponentType
 	if rawType, ok := raw["type"].(float64); ok {
 		componentType = ComponentType(rawType)
+		if float64(componentType) != rawType {
+			return errors.Join(ErrUnknownType, fmt.Errorf("unknown component type %v", rawType))
+		}
 	} else {
 		return ErrMissingType
 	}
@@ -235,7 +256,7 @@ func (c *Component) UnmarshalJSON(data []byte) error {
 		err = json.Unmarshal(data, &parsed)
 		c.ComponentData = parsed
 	default:
-		return errors.Join(ErrUnknownType, fmt.Errorf("unknown component type %d", componentType))
+		c.ComponentData = Unknown{componentType, append(json.RawMessage(nil), data...)}
 	}
 
 	if err != nil {

@@ -5,6 +5,7 @@ import (
 )
 
 type Thumbnail struct {
+	Id          *int              `json:"id,omitempty"`
 	Media       UnfurledMediaItem `json:"media,omitempty"`
 	Description *string           `json:"description,omitempty"`
 	Spoiler     *bool             `json:"spoiler,omitempty"`
@@ -28,11 +29,20 @@ const (
 )
 
 type UnfurledMediaItem struct {
-	Url         string `json:"url"`
-	ProxyUrl    string `json:"proxy_url"`
-	Height      int    `json:"height"`
-	Width       int    `json:"width"`
-	ContentType string `json:"content_type"`
+	Url                 string               `json:"url"`
+	ProxyUrl            string               `json:"proxy_url,omitempty"`
+	Height              int                  `json:"height,omitempty"`
+	Width               int                  `json:"width,omitempty"`
+	Placeholder         string               `json:"placeholder,omitempty"`
+	PlaceholderVersion  int                  `json:"placeholder_version,omitempty"`
+	ContentType         string               `json:"content_type,omitempty"`
+	Flags               int                  `json:"flags,omitempty"`
+	ContentScanMetadata *ContentScanMetadata `json:"content_scan_metadata,omitempty"`
+	AttachmentId        *uint64              `json:"attachment_id,string,omitempty"`
+}
+
+type ContentScanMetadata struct {
+	Flags int `json:"flags"`
 }
 
 func (i Thumbnail) Type() ComponentType {

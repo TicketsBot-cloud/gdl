@@ -3,10 +3,12 @@ package component
 import "encoding/json"
 
 type FileUpload struct {
-	CustomId  string `json:"custom_id"`
-	MinValues *int   `json:"min_values,omitempty"`
-	MaxValues *int   `json:"max_values,omitempty"`
-	Required  *bool  `json:"required,omitempty"`
+	Id        *int     `json:"id,omitempty"`
+	CustomId  string   `json:"custom_id"`
+	MinValues *int     `json:"min_values,omitempty"`
+	MaxValues *int     `json:"max_values,omitempty"`
+	Required  *bool    `json:"required,omitempty"`
+	FileTypes []string `json:"file_types,omitempty"`
 }
 
 func (f FileUpload) Type() ComponentType {

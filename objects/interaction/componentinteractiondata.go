@@ -48,6 +48,7 @@ type IMessageComponentInteractionData interface {
 }
 
 type MessageComponentInteractionBaseData struct {
+	Id            int                     `json:"id"`
 	ComponentType component.ComponentType `json:"component_type"`
 	CustomId      string                  `json:"custom_id"`
 }
@@ -62,16 +63,17 @@ func (d ButtonInteractionData) Type() component.ComponentType {
 
 type SelectMenuInteractionData struct {
 	MessageComponentInteractionBaseData
-	Values []string `json:"values"`
+	Values   []string     `json:"values"`
+	Resolved ResolvedData `json:"resolved"`
 }
 
 func (d SelectMenuInteractionData) Type() component.ComponentType {
-	return component.ComponentSelectMenu
+	return d.ComponentType
 }
 
 type FileUploadInteractionData struct {
 	MessageComponentInteractionBaseData
-	Values []uint64 `json:"values"`
+	Values []string `json:"values"`
 }
 
 func (d FileUploadInteractionData) Type() component.ComponentType {
@@ -143,7 +145,7 @@ func (d *MessageComponentInteractionData) UnmarshalJSON(data []byte) error {
 		var parsed ButtonInteractionData
 		err = json.Unmarshal(data, &parsed)
 		d.IMessageComponentInteractionData = parsed
-	case component.ComponentSelectMenu:
+	case component.ComponentSelectMenu, component.ComponentUserSelect, component.ComponentRoleSelect, component.ComponentMentionableSelect, component.ComponentChannelSelect:
 		var parsed SelectMenuInteractionData
 		err = json.Unmarshal(data, &parsed)
 		d.IMessageComponentInteractionData = parsed
