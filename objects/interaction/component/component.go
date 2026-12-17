@@ -32,6 +32,7 @@ const (
 	ComponentCollapsible
 	ComponentOverflowMenu
 	ComponentMenuActionItem
+	ComponentColorPicker ComponentType = 28
 )
 
 type Component struct {
@@ -113,6 +114,8 @@ func encode(c ComponentData) (json.RawMessage, error) {
 	case OverflowMenu:
 		return json.Marshal(v)
 	case MenuActionItem:
+		return json.Marshal(v)
+	case ColorPicker:
 		return json.Marshal(v)
 	default:
 		fmt.Println(v)
@@ -225,6 +228,10 @@ func (c *Component) UnmarshalJSON(data []byte) error {
 		c.ComponentData = parsed
 	case ComponentMenuActionItem:
 		var parsed MenuActionItem
+		err = json.Unmarshal(data, &parsed)
+		c.ComponentData = parsed
+	case ComponentColorPicker:
+		var parsed ColorPicker
 		err = json.Unmarshal(data, &parsed)
 		c.ComponentData = parsed
 	default:
