@@ -8,7 +8,24 @@ type Thumbnail struct {
 	Media       UnfurledMediaItem `json:"media,omitempty"`
 	Description *string           `json:"description,omitempty"`
 	Spoiler     *bool             `json:"spoiler,omitempty"`
+	// Pointer so an explicit 0 isn't dropped by omitempty.
+	Size *ThumbnailSize `json:"size,omitempty"`
 }
+
+type ThumbnailSize uint8
+
+const (
+	// Discord's default. Large, or medium when the message has less room.
+	ThumbnailSizeLargeResponsive ThumbnailSize = iota
+	// Fixed 85px.
+	ThumbnailSizeLarge
+	// Medium, or small when the message has less room.
+	ThumbnailSizeMediumResponsive
+	// Fixed 60px.
+	ThumbnailSizeMedium
+	// Fixed 40px.
+	ThumbnailSizeSmall
+)
 
 type UnfurledMediaItem struct {
 	Url         string `json:"url"`
