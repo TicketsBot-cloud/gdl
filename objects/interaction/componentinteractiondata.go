@@ -35,6 +35,14 @@ func (d MessageComponentInteractionData) AsCheckbox() CheckboxInteractionData {
 	return d.IMessageComponentInteractionData.(CheckboxInteractionData)
 }
 
+func (d MessageComponentInteractionData) AsMenuActionItem() MenuActionItemInteractionData {
+	return d.IMessageComponentInteractionData.(MenuActionItemInteractionData)
+}
+
+func (d MessageComponentInteractionData) AsColorPicker() ColorPickerInteractionData {
+	return d.IMessageComponentInteractionData.(ColorPickerInteractionData)
+}
+
 type IMessageComponentInteractionData interface {
 	Type() component.ComponentType
 }
@@ -97,6 +105,23 @@ func (d CheckboxInteractionData) Type() component.ComponentType {
 	return component.ComponentCheckbox
 }
 
+type MenuActionItemInteractionData struct {
+	MessageComponentInteractionBaseData
+}
+
+func (d MenuActionItemInteractionData) Type() component.ComponentType {
+	return component.ComponentMenuActionItem
+}
+
+type ColorPickerInteractionData struct {
+	MessageComponentInteractionBaseData
+	Value *int `json:"value"` // RGB integer 0x000000 to 0xFFFFFF
+}
+
+func (d ColorPickerInteractionData) Type() component.ComponentType {
+	return component.ComponentColorPicker
+}
+
 func (d *MessageComponentInteractionData) UnmarshalJSON(data []byte) error {
 	var raw map[string]interface{}
 	if err := json.Unmarshal(data, &raw); err != nil {
@@ -136,6 +161,14 @@ func (d *MessageComponentInteractionData) UnmarshalJSON(data []byte) error {
 		d.IMessageComponentInteractionData = parsed
 	case component.ComponentCheckbox:
 		var parsed CheckboxInteractionData
+		err = json.Unmarshal(data, &parsed)
+		d.IMessageComponentInteractionData = parsed
+	case component.ComponentMenuActionItem:
+		var parsed MenuActionItemInteractionData
+		err = json.Unmarshal(data, &parsed)
+		d.IMessageComponentInteractionData = parsed
+	case component.ComponentColorPicker:
+		var parsed ColorPickerInteractionData
 		err = json.Unmarshal(data, &parsed)
 		d.IMessageComponentInteractionData = parsed
 	default:
