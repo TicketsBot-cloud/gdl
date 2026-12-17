@@ -29,7 +29,7 @@ const (
 	ComponentRadioGroup ComponentType = iota + 4 // 21
 	ComponentCheckboxGroup
 	ComponentCheckbox
-	ComponentCollapsible // 24
+	ComponentCollapsible
 	ComponentOverflowMenu
 	ComponentMenuActionItem
 )
