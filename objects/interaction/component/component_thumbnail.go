@@ -8,25 +8,22 @@ type Thumbnail struct {
 	Media       UnfurledMediaItem `json:"media,omitempty"`
 	Description *string           `json:"description,omitempty"`
 	Spoiler     *bool             `json:"spoiler,omitempty"`
-	// Size is a pointer so that LARGE_RESPONSIVE (0) can be sent explicitly
-	// rather than being dropped by omitempty. Nil leaves Discord's default.
+	// Pointer so an explicit 0 isn't dropped by omitempty.
 	Size *ThumbnailSize `json:"size,omitempty"`
 }
 
 type ThumbnailSize uint8
 
 const (
-	// ThumbnailSizeLargeResponsive is Discord's default: large on larger
-	// screens, medium on small screens.
+	// Discord's default. Large, or medium when the message has less room.
 	ThumbnailSizeLargeResponsive ThumbnailSize = iota
-	// ThumbnailSizeLarge is a fixed 85px.
+	// Fixed 85px.
 	ThumbnailSizeLarge
-	// ThumbnailSizeMediumResponsive is medium on larger screens, small on
-	// small screens.
+	// Medium, or small when the message has less room.
 	ThumbnailSizeMediumResponsive
-	// ThumbnailSizeMedium is a fixed 60px.
+	// Fixed 60px.
 	ThumbnailSizeMedium
-	// ThumbnailSizeSmall is a fixed 40px.
+	// Fixed 40px.
 	ThumbnailSizeSmall
 )
 
