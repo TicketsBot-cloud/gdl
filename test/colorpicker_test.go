@@ -24,8 +24,8 @@ func TestColorPickerMarshal(t *testing.T) {
 		},
 		{
 			name: "all fields",
-			in:   component.ColorPicker{CustomId: "colour", Required: boolPtr(true), Default: intPtr(0xFF0000)},
-			want: `{"type":28,"custom_id":"colour","required":true,"default":16711680}`,
+			in:   component.ColorPicker{Id: intPtr(2), CustomId: "colour", Required: boolPtr(true), Default: intPtr(0xFF0000)},
+			want: `{"type":28,"id":2,"custom_id":"colour","required":true,"default":16711680}`,
 		},
 		{
 			name: "black default is kept",

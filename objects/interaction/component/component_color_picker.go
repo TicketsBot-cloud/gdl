@@ -6,6 +6,7 @@ import "encoding/json"
 // Default is an RGB integer in the range 0x000000 to 0xFFFFFF (e.g. 0xFF0000);
 // nil leaves the picker empty.
 type ColorPicker struct {
+	Id       *int   `json:"id,omitempty"`
 	CustomId string `json:"custom_id"`
 	Required *bool  `json:"required,omitempty"`
 	Default  *int   `json:"default,omitempty"`
