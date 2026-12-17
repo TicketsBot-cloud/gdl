@@ -2,9 +2,7 @@ package component
 
 import "encoding/json"
 
-// ColorPicker is a modal-only component that lets the user choose a colour.
-// Default is an RGB integer in the range 0x000000 to 0xFFFFFF (e.g. 0xFF0000);
-// nil leaves the picker empty.
+// ColorPicker only works in modals. Default is an RGB integer, 0x000000 to 0xFFFFFF.
 type ColorPicker struct {
 	Id       *int   `json:"id,omitempty"`
 	CustomId string `json:"custom_id"`
