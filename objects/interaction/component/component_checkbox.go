@@ -3,6 +3,7 @@ package component
 import "encoding/json"
 
 type Checkbox struct {
+	Id       *int   `json:"id,omitempty"`
 	CustomId string `json:"custom_id"`
 	Default  bool   `json:"default,omitempty"`
 }

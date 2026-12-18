@@ -3,7 +3,8 @@ package component
 import "encoding/json"
 
 type ActionRow struct {
-	Components []Component
+	Id         *int        `json:"id,omitempty"`
+	Components []Component `json:"components"`
 }
 
 func (a ActionRow) Type() ComponentType {
@@ -17,7 +18,7 @@ func (a ActionRow) MarshalJSON() ([]byte, error) {
 		Type ComponentType `json:"type"`
 		WrappedActionRow
 	}{
-		Type:             ComponentButton,
+		Type:             ComponentActionRow,
 		WrappedActionRow: WrappedActionRow(a),
 	})
 }

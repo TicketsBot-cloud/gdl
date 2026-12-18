@@ -5,8 +5,11 @@ import (
 )
 
 type File struct {
+	Id      *int              `json:"id,omitempty"`
 	File    UnfurledMediaItem `json:"file"`
 	Spoiler *bool             `json:"spoiler,omitempty"`
+	Name    string            `json:"name,omitempty"`
+	Size    int               `json:"size,omitempty"`
 }
 
 func (i File) Type() ComponentType {

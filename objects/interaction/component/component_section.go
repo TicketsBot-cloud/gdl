@@ -5,6 +5,7 @@ import (
 )
 
 type Section struct {
+	Id         *int        `json:"id,omitempty"`
 	Components []Component `json:"components"`
 	Accessory  Component   `json:"accessory,omitempty"`
 }

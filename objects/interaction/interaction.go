@@ -90,18 +90,21 @@ type ModalSubmitInteractionData struct {
 	CustomId   string                                `json:"custom_id"`
 	Components []ModalSubmitInteractionActionRowData `json:"components"`
 	Component  *ModalSubmitInteractionComponentData  `json:"component,omitempty"` // For single component
+	Resolved   ResolvedData                          `json:"resolved"`
 }
 
 type ModalSubmitInteractionActionRowData struct {
+	Id         int                                   `json:"id"`
 	Type       component.ComponentType               `json:"type"`
 	Components []ModalSubmitInteractionComponentData `json:"components"`
 	Component  *ModalSubmitInteractionComponentData  `json:"component,omitempty"` // For single component rows
 }
 
 type ModalSubmitInteractionComponentData struct {
+	Id        int                     `json:"id"`
 	Type      component.ComponentType `json:"type"`
 	CustomId  string                  `json:"custom_id"`
-	Values    []string                `json:"values,omitempty"` // For multi-selects and checkbox groups
+	Values    []string                `json:"values,omitempty"` // For multi-selects, checkbox groups and file uploads
 	Value     string                  `json:"-"`                // For text inputs and radio groups
 	ValueBool bool                    `json:"-"`                // For boolean values (checkboxes, etc.)
 	ValueInt  *int                    `json:"-"`                // For colour pickers: RGB integer 0x000000 to 0xFFFFFF; nil if no value was submitted

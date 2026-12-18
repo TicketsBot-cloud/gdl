@@ -5,6 +5,7 @@ import (
 )
 
 type MediaGallery struct {
+	Id    *int               `json:"id,omitempty"`
 	Items []MediaGalleryItem `json:"items"`
 }
 

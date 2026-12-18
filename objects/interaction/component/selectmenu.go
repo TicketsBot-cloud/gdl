@@ -7,6 +7,7 @@ import (
 )
 
 type SelectMenu struct {
+	Id          *int           `json:"id,omitempty"`
 	CustomId    string         `json:"custom_id"`
 	Options     []SelectOption `json:"options"`
 	Placeholder string         `json:"placeholder,omitempty"`
@@ -23,6 +24,19 @@ type SelectOption struct {
 	Emoji       *emoji.Emoji `json:"emoji,omitempty"`
 	Default     bool         `json:"default"`
 }
+
+type SelectDefaultValue struct {
+	Id   uint64                 `json:"id,string"`
+	Type SelectDefaultValueType `json:"type"`
+}
+
+type SelectDefaultValueType string
+
+const (
+	SelectDefaultValueTypeUser    SelectDefaultValueType = "user"
+	SelectDefaultValueTypeRole    SelectDefaultValueType = "role"
+	SelectDefaultValueTypeChannel SelectDefaultValueType = "channel"
+)
 
 func (s SelectMenu) Type() ComponentType {
 	return ComponentSelectMenu

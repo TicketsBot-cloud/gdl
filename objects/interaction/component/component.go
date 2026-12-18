@@ -23,7 +23,7 @@ const (
 	ComponentMediaGallery
 	ComponentFile
 	ComponentSeparator
-	ComponentContainer ComponentType = iota + 3 // 14
+	ComponentContainer ComponentType = iota + 3 // 17
 	ComponentLabel
 	ComponentFileUpload
 	ComponentRadioGroup ComponentType = iota + 4 // 21
@@ -83,6 +83,9 @@ func encode(c ComponentData) (json.RawMessage, error) {
 		data := map[string]interface{}{
 			"type":       ComponentActionRow,
 			"components": subComponents,
+		}
+		if v.Id != nil {
+			data["id"] = *v.Id
 		}
 		return json.Marshal(data)
 	case Button:
