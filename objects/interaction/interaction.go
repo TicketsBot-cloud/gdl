@@ -105,6 +105,7 @@ type ModalSubmitInteractionComponentData struct {
 	Values    []string                `json:"values,omitempty"` // For multi-selects and checkbox groups
 	Value     string                  `json:"-"`                // For text inputs and radio groups
 	ValueBool bool                    `json:"-"`                // For boolean values (checkboxes, etc.)
+	ValueInt  *int                    `json:"-"`                // For colour pickers: RGB integer 0x000000 to 0xFFFFFF; nil if no value was submitted
 }
 
 func (d *ModalSubmitInteractionComponentData) UnmarshalJSON(data []byte) error {
@@ -125,6 +126,9 @@ func (d *ModalSubmitInteractionComponentData) UnmarshalJSON(data []byte) error {
 		d.Value = v
 	case bool:
 		d.ValueBool = v
+	case float64:
+		i := int(v)
+		d.ValueInt = &i
 	}
 
 	return nil
