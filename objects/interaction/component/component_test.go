@@ -34,6 +34,16 @@ func TestComponentUnmarshalUnknownType(t *testing.T) {
 			input:   `{"content":"hi"}`,
 			wantErr: ErrMissingType,
 		},
+		{
+			name:    "non-integer type",
+			input:   `{"type":1.5}`,
+			wantErr: ErrUnknownType,
+		},
+		{
+			name:    "type overflows uint8",
+			input:   `{"type":300}`,
+			wantErr: ErrUnknownType,
+		},
 	}
 
 	for _, tc := range tests {
