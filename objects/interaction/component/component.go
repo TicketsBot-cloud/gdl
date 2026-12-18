@@ -117,6 +117,8 @@ func encode(c ComponentData) (json.RawMessage, error) {
 		return json.Marshal(v)
 	case ColorPicker:
 		return json.Marshal(v)
+	case Unknown:
+		return v.Raw, nil
 	default:
 		fmt.Println(v)
 		return nil, ErrUnknownType
@@ -235,7 +237,11 @@ func (c *Component) UnmarshalJSON(data []byte) error {
 		err = json.Unmarshal(data, &parsed)
 		c.ComponentData = parsed
 	default:
-		return errors.Join(ErrUnknownType, fmt.Errorf("unknown component type %d", componentType))
+		// Discord ships undocumented types sometimes, lets save them as the raw data anyway
+		c.ComponentData = Unknown{
+			ComponentType: componentType,
+			Raw:           append(json.RawMessage(nil), data...),
+		}
 	}
 
 	if err != nil {
