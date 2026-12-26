@@ -469,6 +469,9 @@ func (c *BoltCache) DeleteGuildChannels(guildId uint64) {
 
 			return nil
 		})
+		if err != nil {
+			return err
+		}
 
 		for _, channelId := range channelIds {
 			if err = b.Delete(toBytes(channelId)); err != nil {
@@ -617,6 +620,9 @@ func (c *BoltCache) DeleteGuildRoles(guildId uint64) {
 
 			return nil
 		})
+		if err != nil {
+			return err
+		}
 
 		for _, roleId := range roleIds {
 			if err = b.Delete(toBytes(roleId)); err != nil {

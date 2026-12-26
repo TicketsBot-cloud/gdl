@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 
@@ -9,17 +10,13 @@ import (
 	"github.com/TicketsBot-cloud/gdl/gateway"
 	"github.com/TicketsBot-cloud/gdl/rest"
 	"github.com/TicketsBot-cloud/gdl/rest/ratelimit"
+	"github.com/TicketsBot-cloud/gdl/rest/request"
 	"github.com/sirupsen/logrus"
 )
 
 func main() {
-	cacheFactory := cache.BoltCacheFactory(cache.CacheOptions{
+	cacheFactory := cache.MemoryCacheFactory(cache.CacheOptions{
 		Users: true,
-	}, cache.BoltOptions{
-		ClearOnRestart: false,
-		Path:           "bolt.db",
-		FileMode:       600,
-		Options:        nil,
 	})
 
 	shardOptions := gateway.ShardOptions{
@@ -55,7 +52,7 @@ func registerCommands(sm *gateway.ShardManager) {
 
 func onCommand(ctx command.CommandContext) {
 	if len(ctx.Mentions) == 0 {
-		_, _ = ctx.Shard.CreateMessage(ctx.ChannelId, "You need to mention a user")
+		_, _ = ctx.Shard.CreateMessage(context.Background(), ctx.ChannelId, "You need to mention a user")
 		return
 	}
 
@@ -69,13 +66,17 @@ func onCommand(ctx command.CommandContext) {
 
 		data := rest.CreateMessageData{
 			Content: fmt.Sprintf("%s's avatar is:", mention.Username),
-			File: &rest.File{
-				Name:        "avatar.png",
-				ContentType: res.Header.Get("Content-Type"),
-				Reader:      res.Body,
-			},
+			Attachments: []request.Attachment{{
+				FileName: "avatar.png",
+				File: request.File{
+					ContentType: res.Header.Get("Content-Type"),
+					Reader:      res.Body,
+				},
+			}},
 		}
 
-		ctx.Shard.CreateMessageComplex(ctx.ChannelId, data)
+		if _, err := ctx.Shard.CreateMessageComplex(context.Background(), ctx.ChannelId, data); err != nil {
+			logrus.Warn(err)
+		}
 	}
 }

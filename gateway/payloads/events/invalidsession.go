@@ -1,5 +1,4 @@
 package events
 
-type InvalidSession struct {
-	*bool // Boolean that indicates whether the session may be resumable
-}
+// InvalidSession indicates whether the session may be resumable.
+type InvalidSession bool

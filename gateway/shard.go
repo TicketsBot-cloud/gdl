@@ -163,6 +163,7 @@ func (s *Shard) Connect() error {
 				if state == CONNECTED {
 					s.Kill()
 					s.EnsureConnect()
+					return
 				}
 			}
 		}
@@ -226,6 +227,9 @@ func (s *Shard) read() error {
 	}
 
 	payload, err := payloads.NewPayload(data)
+	if err != nil {
+		return err
+	}
 
 	// Handle new sequence number
 	if payload.SequenceNumber != nil {

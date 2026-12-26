@@ -96,6 +96,6 @@ func (e *Embed) AddField(title, content string, inline bool) *Embed {
 }
 
 func (e *Embed) AddBlankField(inline bool) *Embed {
-	e.AddField("\u200b", "‎", inline)
+	e.AddField("\u200b", "\u200e", inline)
 	return e
 }

@@ -71,6 +71,7 @@ var Client = http.Client{
 	Timeout: time.Second * 10,
 }
 
+//lint:ignore ST1008 reordering the results would break every consumer of this module
 func (e *Endpoint) Request(ctx context.Context, token string, body any, response any) (error, *ResponseWithContent) {
 	url := BaseUrl + e.Endpoint
 

@@ -117,7 +117,7 @@ func CreateDM(ctx context.Context, token string, rateLimiter *ratelimit.Ratelimi
 	endpoint := request.Endpoint{
 		RequestType: request.POST,
 		ContentType: request.ApplicationJson,
-		Endpoint:    fmt.Sprintf("/users/@me/channels"),
+		Endpoint:    "/users/@me/channels",
 		Route:       ratelimit.NewOtherRoute(ratelimit.RouteCreateDM, recipientId),
 		RateLimiter: rateLimiter,
 	}
@@ -135,7 +135,7 @@ func GetUserConnections(ctx context.Context, token string, rateLimiter *ratelimi
 	endpoint := request.Endpoint{
 		RequestType: request.GET,
 		ContentType: request.Nil,
-		Endpoint:    fmt.Sprintf("/users/@me/connections"),
+		Endpoint:    "/users/@me/connections",
 		Route:       ratelimit.NewOtherRoute(ratelimit.RouteGetUserConnections, 0),
 		RateLimiter: rateLimiter,
 	}

@@ -56,7 +56,7 @@ var EventTypes = map[EventType]reflect.Type{
 	READY:                         reflect.TypeOf(Ready{}),
 	RESUMED:                       reflect.TypeOf(Resumed{}),
 	RECONNECT:                     reflect.TypeOf(Reconnect{}),
-	INVALID_SESSION:               reflect.TypeOf(InvalidSession{}),
+	INVALID_SESSION:               reflect.TypeOf(InvalidSession(false)),
 	CHANNEL_CREATE:                reflect.TypeOf(ChannelCreate{}),
 	CHANNEL_UPDATE:                reflect.TypeOf(ChannelUpdate{}),
 	CHANNEL_DELETE:                reflect.TypeOf(ChannelDelete{}),

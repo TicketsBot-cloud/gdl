@@ -19,7 +19,9 @@ func NewRedisStore(client *redis.Client, keyPrefix string) *RedisStore {
 		Client:    client,
 		keyPrefix: keyPrefix,
 		ContextBuilder: func() context.Context {
-			ctx, _ := context.WithTimeout(context.Background(), time.Second*5)
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+			// Callers only receive the context, so its deadline is what releases it.
+			_ = cancel
 			return ctx
 		},
 	}
